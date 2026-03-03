@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f5efe3;
+  --panel: rgba(255, 255, 255, 0.78);
+  --ink: #1d2d2a;
+  --muted: #56736d;
+  --accent: #e56b55;
+  --accent-soft: #a3d9c9;
+  --border: rgba(29, 45, 42, 0.12);
+}
+
+body {
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(163, 217, 201, 0.7), transparent 30%),
+    radial-gradient(circle at top right, rgba(229, 107, 85, 0.14), transparent 25%),
+    linear-gradient(180deg, #f8f2e9 0%, #f1ebdf 100%);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.3), transparent 80%);
+}
+
+* {
+  border-color: var(--border);
+}
+
+.panel {
+  @apply rounded-3xl border border-white/50 bg-white/70 backdrop-blur-xl shadow-panel;
+}
+
+.soft-ring {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35), 0 20px 60px rgba(17, 27, 24, 0.08);
+}
